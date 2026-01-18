@@ -1,5 +1,6 @@
 import express from 'express';
 import ejs from 'ejs';
+import connectToDB from './config/db.js';
 
 const app = express();
 
@@ -21,5 +22,6 @@ app.get('/post', (req, res) => {
 });
 
 app.listen(3000, () => {
+    connectToDB();
     console.log("App listening on port 3000!");
 });
