@@ -1,7 +1,9 @@
 import express from 'express';
 import ejs from 'ejs';
+import bodyParser from 'body-parser';
 import connectToDB from './config/db.js';
 import dotenv from 'dotenv';
+import BlogPost from "./models/BlogPost.js";
 
 const app = express();
 dotenv.config();
@@ -10,6 +12,8 @@ const PORT = process.env.PORT || 3000;
 
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
     //res.send("Welcome to Tizzel Blog!");
@@ -24,7 +28,13 @@ app.get('/contact', (req, res) => {
 app.get('/post', (req, res) => {
     res.render('post');
 });
-app.get('/posts/new', (req, res) => {
+app.post('/post', async (req, res) => {
+    console.log(req.body);
+    await BlogPost.create(req.body);
+    res.status(201);
+    res.redirect('/');
+});
+app.get('/post/new', (req, res) => {
     res.render('create');
 });
 
