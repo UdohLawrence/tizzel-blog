@@ -1,23 +1,31 @@
 import express from 'express';
 import ejs from 'ejs';
 import bodyParser from 'body-parser';
-import connectToDB from './config/db.js';
 import dotenv from 'dotenv';
+import fileUpload from 'express-fileupload';
+import path from 'path';
+
+const __dirname = import.meta.dirname;
+const PORT = process.env.PORT || 3000;
+
+import connectToDB from './config/db.js';
 import BlogPost from "./models/BlogPost.js";
 
 const app = express();
 dotenv.config();
 
-const PORT = process.env.PORT || 3000;
-
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+app.use(fileUpload({
+    limits: { fileSize: 50 * 1024 * 1024 },
+}));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 app.get('/', async (req, res) => {
     const blogposts = await BlogPost.find({});
     res.render('index', {blogposts});
+    console.log(__dirname);
 });
 app.get('/about', (req, res) => {
     res.render('about');
@@ -25,25 +33,25 @@ app.get('/about', (req, res) => {
 app.get('/contact', (req, res) => {
     res.render('contact');
 });
-app.get('/post/:id', async (req, res) => {
-    const blogpost = await BlogPost.findById(req.params.id);
-    console.log(blogpost);
-    res.render('post', {blogpost});
-});
-app.post('/post', async (req, res) => {
-    console.log(req.body);
-    await BlogPost.create(req.body);
-    res.status(201);
+app.post('/post', (req, res) => {
+    let image = req.files.image;
+
+    image.mv(path.resolve(__dirname, 'public/img', image.name), async (error) => {
+        await BlogPost.create({
+            ...req.body,
+            image: '/img/' + image.name
+        });
+        res.status(201);
+    });
     res.redirect('/');
 });
 app.get('/post/new', (req, res) => {
     res.render('create');
 });
-
-// app.listen(3000, () => {
-//     connectToDB();
-//     console.log("App listening on port 3000!");
-// });
+app.get('/post/:id', async (req, res) => {
+    const blogpost = await BlogPost.findById(req.params.id);
+    res.render('post', {blogpost});
+});
 connectToDB().then(() => {
     app.listen(PORT, () => {
         console.log(`Server listening on port ${PORT}`);

@@ -8,7 +8,8 @@ const BlogPostSchema = new Schema({
     datePosted: {
         type: Date,
         default: Date.now(),
-    }
+    },
+    image: String,
 });
 
 const BlogPost = mongoose.model("BlogPost", BlogPostSchema);
