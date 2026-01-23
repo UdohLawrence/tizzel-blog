@@ -10,12 +10,15 @@ const PORT = process.env.PORT || 3000;
 
 import connectToDB from './config/db.js';
 import BlogPost from "./models/BlogPost.js";
+import requestLogger from "./middleware/logger.js";
+import validateNewPost from "./middleware/validateNewPost.js";
 
 const app = express();
 dotenv.config();
 
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
+app.use(requestLogger);
 app.use(fileUpload({
     limits: { fileSize: 50 * 1024 * 1024 },
 }));
@@ -33,7 +36,7 @@ app.get('/about', (req, res) => {
 app.get('/contact', (req, res) => {
     res.render('contact');
 });
-app.post('/post', (req, res) => {
+app.post('/post', validateNewPost, (req, res) => {
     let image = req.files.image;
 
     image.mv(path.resolve(__dirname, 'public/img', image.name), async (error) => {
