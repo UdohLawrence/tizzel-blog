@@ -12,9 +12,10 @@
                         <div class="post-heading">
                             <h1><%= blogpost.title %></h1>
                         </div>
-                        <p class="text-white"><%= blogpost.description %>
-                            Posted by <%= blogpost.username %> on <%= blogpost.datePosted %>
-                        </p>
+                        <span class="text-white meta">
+                            Posted by
+                            <a href="#"><%= blogpost.username %></a> on <%= blogpost.datePosted.toDateString() %>
+                        </span>
                     </div>
                 </div>
             </div>
