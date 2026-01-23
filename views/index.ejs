@@ -10,7 +10,7 @@
                 <div class="row gx-4 gx-lg-5 justify-content-center">
                     <div class="col-md-10 col-lg-8 col-xl-7">
                         <div class="site-heading">
-                            <h1>Clean Blog</h1>
+                            <h1>Tizzel Blog</h1>
                             <span class="subheading">A Blog Theme by Start Bootstrap</span>
                         </div>
                     </div>
@@ -20,9 +20,11 @@
         <!-- Main Content-->
         <div class="container px-4 px-lg-5">
             <div class="row gx-4 gx-lg-5 justify-content-center">
+                <% if (blogposts.length > 0) {%>
                 <div class="col-md-10 col-lg-8 col-xl-7">
-                    <% for(let i = 0; i < blogposts.length; i++) { %>
-                        <div class="post-preview">
+
+                        <% for(let i = 0; i < blogposts.length; i++) { %>
+                            <div class="post-preview">
                             <a href="/post/<%= blogposts[i]._id%>">
                                 <h2 class="post-title">
                                     <%= blogposts[i].title %>
@@ -35,8 +37,14 @@
                                 </p>
                             </a>
                         </div>
-                    <% } %>
+                        <% } %>
+
                 </div>
+                <% } else { %>
+                <div class="col-md-10 col-lg-8 col-xl-7">
+                    <h3>There are no posts to display right now.</h3>
+                </div>
+                <% } %>
             </div>
         </div>
         <!-- Footer-->

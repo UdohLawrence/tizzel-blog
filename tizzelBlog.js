@@ -39,6 +39,7 @@ app.post('/post', (req, res) => {
     image.mv(path.resolve(__dirname, 'public/img', image.name), async (error) => {
         await BlogPost.create({
             ...req.body,
+            datePosted: Date.now(),
             image: '/img/' + image.name
         });
         res.status(201);
