@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 import connectToDB from './config/db.js';
 import requestLogger from "./middleware/logger.js";
 import postRouter from "./routes/postRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
 
 const app = express();
 dotenv.config();
@@ -22,10 +23,11 @@ app.use(fileUpload({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
-app.use('/post', postRouter);
 app.get('/', (req, res) => {
     res.redirect('/post')
-})
+});
+app.use('/post', postRouter);
+app.use('/user', userRoutes);
 
 connectToDB().then(() => {
     app.listen(PORT, () => {
