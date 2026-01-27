@@ -2,14 +2,18 @@ import User from "../models/User.js";
 import bcrypt from "bcrypt";
 
 export const registerUser = (req, res) => {
-    res.render('register');
+    return res.render('register');
 };
 export const storeUser = async (req, res) => {
-    const hashPassword = await bcrypt.hash(req.body.password, 10);
+    try {
+        const hashPassword = await bcrypt.hash(req.body.password, 10);
 
-    await User.create({
-        ...req.body,
-        password: hashPassword,
-    });
-    res.redirect('/');
+        await User.create({
+            ...req.body,
+            password: hashPassword,
+        });
+        return res.redirect('/');
+    } catch (error) {
+        return res.redirect('/user/register');
+    }
 };
