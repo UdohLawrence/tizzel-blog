@@ -17,3 +17,28 @@ export const storeUser = async (req, res) => {
         return res.redirect('/user/register');
     }
 };
+export const loginUser = async (req, res) => {
+    const {username, password} = req.body;
+
+    try {
+        const user = await User.findOne({username: username}).exec();
+
+        const hash = user.password;
+        if (user){
+            bcrypt.compare(password, hash, (err, isMatch) => {
+                if(isMatch) {
+                    res.redirect('/');
+                } else {
+                    // console.log(err);
+                    return res.redirect('/user/login');
+                }
+            });
+        }
+    } catch(error) {
+        console.error(error);
+        // return res.redirect('/user/login');
+    }
+}
+export const loginPage = (req, res) => {
+    return res.render('login');
+};
